@@ -1,0 +1,19 @@
+package it.aulab.progetto_blog.repositories;
+
+import java.util.List;
+
+import org.springframework.data.jpa.repository.Query;
+import org.springframework.data.repository.CrudRepository;
+
+import it.aulab.progetto_blog.models.Author;
+
+public interface AuthorRepository extends CrudRepository<Author, Long> {
+
+    List<Author> findByName(String firstname);
+    List<Author> findBySurname(String lastname);
+    List<Author> findByNameAndSurname(String firstname, String lastname);
+
+    @Query(value = "SELECT * FROM authors WHERE authors.firstname = 'Giuseppe'", nativeQuery = true)
+    List<Author> authorsWithSameName();
+
+}
